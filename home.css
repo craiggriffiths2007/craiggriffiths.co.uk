@@ -177,7 +177,6 @@ section[id], #projects { scroll-margin-top: 20px; }
     gap: 10px;
     margin: 0;
     padding: clamp(12px, 2vw, 27px);
-    border: 1px solid #90aea4;
     background: radial-gradient(ellipse at 50% 54%, #f6fbef95, transparent 72%);
 }
 [data-home-theme="christmas"] .computer-scene { display: none; }
