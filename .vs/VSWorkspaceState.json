@@ -3,12 +3,9 @@
     "",
     "\\games",
     "\\games\\firebird",
-    "\\games\\firebird\\TemplateData",
-    "\\games\\phoenix-slots\\assets",
-    "\\games\\phoenix-slots\\assets\\symbols",
     "\\Images",
     "\\Images\\casino-cards"
   ],
-  "SelectedNode": "\\casino-demo.html",
+  "SelectedNode": "\\index.html",
   "PreviewInSolutionExplorer": false
 }
