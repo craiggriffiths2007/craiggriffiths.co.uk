@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReelCatch Demo</title>
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061926;color:#fff;font:16px Arial,sans-serif}
+canvas{display:block;width:100%;height:100%;outline:none}
+#loading{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center}
+progress{width:min(70vw,360px);accent-color:#3587e8}
+</style>
+</head>
+<body>
+<canvas id="unity-canvas" tabindex="0" aria-label="Reel Catch game"></canvas>
+<div id="loading" role="status"><div id="message">Loading Reel Catch…</div><progress id="progress" max="1" value="0"></progress></div>
+<script>
+const canvas = document.getElementById("unity-canvas");
+const loading = document.getElementById("loading");
+const progress = document.getElementById("progress");
+const fail = error => {
+    document.getElementById("message").textContent = "Reel Catch could not load. " + error;
+    progress.hidden = true;
+};
+const loader = document.createElement("script");
+loader.src = "Build/b8e71ceb68f8186e5dacef76013b533c.loader.js";
+loader.onerror = () => fail("Please reload the page.");
+loader.onload = () => createUnityInstance(canvas, {
+    dataUrl: "Build/83b1686d568e282033faca4129c1f5fe.data",
+    frameworkUrl: "Build/1030d5a0063f2a60fee9bfda09debb50.framework.js",
+    codeUrl: "Build/f2b48c658c67d2e6b663618fd6cfbec5.wasm",
+    companyName: "Craigs Casino",
+    productName: "ReelCatch Demo",
+    productVersion: "1.0",
+    showBanner: (message, type) => { if (type === "error") fail(message); }
+}, value => progress.value = value).then(() => loading.style.display = "none").catch(fail);
+document.body.appendChild(loader);
+</script>
+</body>
+</html>
