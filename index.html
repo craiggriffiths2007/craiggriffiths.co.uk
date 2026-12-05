@@ -215,9 +215,9 @@
             canvas.width = Math.round(width * dpr);
             canvas.height = Math.round(height * dpr);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            flakes = Array.from({length:297}, () => ({
-                x:random(0,width), y:random(0,height), radius:random(1.8,3.6),
-                speed:random(0.1,2.7), wind:random(-0.5,2.2), opacity:random(0.8,1)
+            flakes = Array.from({length:250}, () => ({
+                x:random(0,width), y:random(0,height), radius:random(0.5,1.6),
+                speed:random(0.1,2), wind:random(-0.5,0), opacity:random(0.8,1)
             }));
         }
         function active() {
@@ -234,7 +234,7 @@
             ctx.clearRect(0,0,width,height);
             ctx.fillStyle = '#dee4fd';
             for (const f of flakes) {
-                if (change) { f.wind = random(-0.5,2.2); f.speed = random(0.1,2.7); }
+                if (change) { f.wind = random(-0.5,0); f.speed = random(0.1,2); }
                 f.x += f.wind * step;
                 f.y += f.speed * step;
                 if (f.x < -f.radius) f.x = width + f.radius;
