@@ -1,21 +1,38 @@
 (() => {
-    const button = document.getElementById('theme-toggle');
-    const label = document.getElementById('theme-label');
-    if (!button) return;
+    const storageKey = 'portfolio.homeTheme.christmas';
+    const classic = 'classic';
+    const christmas = 'christmas';
+    let enabled = true;
 
-    function update() {
-        const dark = document.documentElement.dataset.theme === 'dark';
-        label.textContent = dark ? 'Light' : 'Dark';
-        button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-        button.setAttribute('aria-pressed', String(dark));
-        button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    try { enabled = localStorage.getItem(storageKey) !== classic; } catch { /* Storage can be disabled. */ }
+
+    function apply() {
+        document.documentElement.dataset.homeTheme = enabled ? christmas : classic;
     }
 
-    button.addEventListener('click', () => {
-        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-        document.documentElement.dataset.theme = next;
-        try { localStorage.setItem('portfolio-theme', next); } catch (_) {}
-        update();
+    apply();
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const toggle = document.getElementById('home-theme-toggle');
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        function render() {
+            apply();
+            toggle.setAttribute('aria-checked', String(enabled));
+        }
+
+        render();
+        toggle.disabled = false;
+        toggle.addEventListener('click', () => {
+            enabled = !enabled;
+            render();
+            try { localStorage.setItem(storageKey, document.documentElement.dataset.homeTheme); } catch { /* Keep the selection for this visit. */ }
+        });
+
+        window.addEventListener('storage', event => {
+            if (event.key !== storageKey && event.key !== null) return;
+            enabled = event.newValue !== classic;
+            render();
+        });
     });
-    update();
 })();

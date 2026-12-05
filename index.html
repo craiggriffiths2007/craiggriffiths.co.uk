@@ -27,572 +27,178 @@
     <link rel="apple-touch-icon"
           sizes="180x180" href="Images/apple-touch-icon.png" />
 
-    <script>
-                // Set the theme before the stylesheet renders to avoid flashing.
-                try {
-                    const saved = localStorage.getItem('portfolio-theme');
-                    document.documentElement.dataset.theme =
-                        saved === 'light' || saved === 'dark' ? saved :
-                        'dark';
-                } catch (_) {
-                    document.documentElement.dataset.theme = 'dark';
-                }
-    </script>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="home.css" />
+    <script src="theme.js"></script>
 </head>
-
 <body>
-
+    <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
-        <div class="container nav-wrap">
-
-            <a class="brand" href="#top">
-                Craig Griffiths
-            </a>
+        <div class="go-wrap navigation">
+            <div class="theme-control">
+                <button id="home-theme-toggle" type="button" role="switch" aria-checked="false"
+                        aria-labelledby="home-theme-label" disabled></button>
+                <span id="home-theme-label">Christmas theme</span>
+            </div>
             <nav aria-label="Main navigation">
                 <a href="#about">About</a>
                 <a href="#skills">Skills</a>
                 <a href="#projects">Projects</a>
-
                 <a href="#contact">Contact</a>
             </nav>
-            <button id="theme-toggle" class="theme-toggle" type="button"
-                    aria-label="Switch to dark mode" aria-pressed="false"
-                    title="Toggle light and dark mode">
-                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M20.9 13a9 9 0 0 1-9.9-9.9A9 9 0 1 0 20.9 13Z" />
-                </svg>
-                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                     stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="4" />
-                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-                </svg>
-                <span id="theme-label">Dark</span>
-            </button>
-
         </div>
     </header>
 
-
-    <main id="top">
-
-        <!-- HERO -->
-        <section class="hero">
-
-            <div id="hero-3d"></div>
-
-            <div class="hero-glow hero-glow-one"></div>
-            <div class="hero-glow hero-glow-two"></div>
-
-            <div class="container hero-content hero-content-panel">
-
-                <p class="eyebrow">
-                    C# · .NET · Web · Desktop · Mobile
-                </p>
-
-
-                <h1>
-                    Building practical software
-                    that solves <span class="no-wrap">real-world</span> problems.
-                </h1>
-
-                <p class="lead">
-                    Specialising in C#, .NET, ASP.NET Core,
-                    WPF, .NET MAUI and SQL Server.
-                </p>
-
-                <!--<h2>
-        I also build games.
-    </h2>-->
-
-                <div class="actions">
-
-                    <a class="button primary"
-                       href="#projects">
-                        View my projects <span class="button-arrow">→</span>
-                    </a>
-
-                    <a class="button"
-                       href="https://github.com/craiggriffiths2007"
-                       target="_blank"
-                       rel="noreferrer">
-                        GitHub
-                    </a>
-
-                    <a class="button"
-                       href="https://www.linkedin.com/in/craig-griffiths-manchester/"
-                       target="_blank"
-                       rel="noreferrer">
-                        LinkedIn
-                    </a>
-
+    <main id="main">
+        <section class="go-hero" aria-labelledby="home-heading">
+            <div class="go-wrap hero-grid">
+                <div class="hero-brand">
+                    <p class="logo-title">Craig <span>Griffiths</span></p>
+                    <div class="hero-copy">
+                        <h1 id="home-heading">Practical software for <span class="keep-together">real-world</span> problems.</h1>
+                        <p>I’m a Manchester-based .NET developer working across web, desktop and mobile.</p>
+                    </div>
+                    <a class="hero-button" href="#projects">View my projects <span aria-hidden="true">↗</span></a>
                 </div>
 
+                <figure class="computer-scene">
+                    <img src="Images/ibm-pc-xt.webp" alt="IBM PC XT with a beige keyboard and monochrome green CRT monitor"
+                         width="1402" height="1122" fetchpriority="high" />
+                    <figcaption>IBM PC XT</figcaption>
+                </figure>
             </div>
-
         </section>
 
-
-        <!-- ABOUT -->
-        <section id="about" class="section">
-
-            <div class="container">
-
-                <p class="section-label"></p>
-
-                <h2>About me</h2>
-
-                <p class="section-intro">
-                    I’m a Manchester-based software developer with connections across the North West of England and over 20 years of commercial software development experience.
-                </p>
-
-                <p>
-                    I started with C and C++, later moving into C# and the
-                    .NET ecosystem. My recent work focuses on modern applications
-                    spanning ASP.NET Core web systems, REST APIs, WPF desktop
-                    applications and cross-platform .NET MAUI mobile apps.
-                </p>
-
-                <p>
-                    I particularly enjoy building complete systems where the web,
-                    mobile, database and API components all work together.
-                </p>
-
+        <section id="skills" class="workflow-section" aria-label="Core technologies">
+            <div class="go-wrap workflow-panel">
+                <ul class="workflow-steps">
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></svg><span>C# languages</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01m3 0h.01"/></svg><span>ASP.NET Core</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 13 4-4m-5 6-2 2a3.5 3.5 0 0 1-5-5l4-4a3.5 3.5 0 0 1 5 0m2 1 2-2a3.5 3.5 0 0 1 5 5l-4 4a3.5 3.5 0 0 1-5 0"/></svg><span>REST services</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg><span>WPF desktop</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 5h2m-1 13h.01"/></svg><span>.NET MAUI mobile</span></li>
+                    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>SQL databases</span></li>
+                </ul>
             </div>
-
         </section>
 
-
-        <!-- SKILLS -->
-        <section id="skills" class="section alt">
-
-            <div class="container">
-
-                <p class="section-label"></p>
-
-                <h2>Core skills</h2>
-
-                <div class="cards skills-grid">
-
-                    <article class="card">
-                        <div class="skill-icon">&lt;/&gt;</div>
-
-                        <p>
-                            C#, C++, C, JavaScript,
-                            HTML and CSS
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <div class="skill-icon">.NET</div>
-
-                        <p>
-                            .NET 10, ASP.NET Core MVC,
-                            REST APIs, Razor, WPF,
-                            .NET MAUI and XAML
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <div class="skill-icon">DB</div>
-
-                        <p>
-                            SQL Server, Entity Framework Core,
-                            LINQ and SQLite
-                        </p>
-                    </article>
-
-                    <article class="card">
-                        <div class="skill-icon">IDE</div>
-
-                        <p>
-                            Visual Studio, Git, GitHub,
-                            Azure DevOps and CI/CD
-                        </p>
-                    </article>
-
+        <section id="about" class="feature-section about-section" aria-labelledby="about-heading">
+            <div class="go-wrap feature-grid">
+                <div class="copy">
+                    <h2 id="about-heading">About me</h2>
+                    <p>I’m a Manchester-based software developer with connections across the North West of England and over 20 years of commercial software development experience.</p>
+                    <p>I started with C and C++, later moving into C# and the .NET ecosystem. I particularly enjoy building complete systems where the web, mobile, database and API components work together.</p>
                 </div>
-
+                <div class="copy skills-detail">
+                    <h3>Core skills</h3>
+                    <ul class="checks">
+                        <li>C#, C++, C, JavaScript, HTML and CSS</li>
+                        <li>.NET 10, ASP.NET Core MVC, REST APIs, Razor, WPF, .NET MAUI and XAML</li>
+                        <li>SQL Server, Entity Framework Core, LINQ and SQLite</li>
+                        <li>Visual Studio, Git, GitHub, Azure DevOps and CI/CD</li>
+                    </ul>
+                </div>
             </div>
-
         </section>
 
-
-        <!-- PROJECTS -->
-        <section id="projects" class="section projects-section">
-
-            <div class="container">
-
-                <p class="section-label"></p>
-
+        <div id="projects">
+            <div class="go-wrap projects-heading">
                 <h2>Projects</h2>
-
-                <p class="section-intro">
-                    A selection of non-commercial projects I’ve designed and developed for personal interest,
-                    including complete web, mobile and database systems and interactive entertainment web applications.
-                </p>
-
-
-                <div class="cards project-grid">
-
-
-                    <!-- GLASS OPS -->
-                    <article class="card project-card featured-project">
-
-                        <div class="project-image">
-                            <a href="https://glassops.co.uk/"
-                               target="_blank"
-                               rel="noopener"
-                               class="project-image-link">
-
-                                <div class="project-image">
-                                    <img src="Images/glassops.png"
-                                         alt="Visit Glass Ops" />
-                                </div>
-
-                            </a>
-                        </div>
-
-                        <div class="project-top">
-
-                            <span class="tag">
-                                .NET MAUI · ASP.NET Core · SQL Server
-                            </span>
-
-                            <span class="live-badge">
-                                ● Live
-                            </span>
-
-                        </div>
-
-
-                        <h3>Glass Ops</h3>
-
-                        <p>
-                            A cross-platform field operations system for the
-                            glazing repair industry, connecting head-office
-                            teams with surveyors, fitters and field staff.
-                        </p>
-
-                        <p>
-                            The platform includes diary scheduling, surveying,
-                            fitting, photographs, drawings, signatures,
-                            health &amp; safety checks, customer records,
-                            multi-tenancy and secure mobile synchronisation.
-                        </p>
-
-                        <div class="project-tech">
-                            <span>C#</span>
-                            <span>.NET MAUI</span>
-                            <span>ASP.NET Core</span>
-                            <span>EF Core</span>
-                            <span>SQL Server</span>
-                            <span>SQLite</span>
-                        </div>
-
-                        <div class="project-actions">
-
-                            <a class="button primary"
-                               href="https://glassops.co.uk/"
-                               target="_blank"
-                               rel="noopener">
-                                Visit Glass Ops ↗
-                            </a>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- CRAIG'S CASINO -->
-    <article class="card project-card featured-project">
-
-        <div class="project-image">
-            <a href="casino-demo.html"
-               target="_blank"
-               rel="noopener"
-               class="project-image-link">
-
-                <div class="project-image">
-                    <img src="Images/casino.png"
-                         alt="Visit Craig's Casino" />
-                </div>
-
-            </a>
-        </div>
-
-        <div class="project-top">
-
-            <span class="tag">
-                ASP.NET · JavaScript · UNITY · Casino Game Development
-            </span>
-
-            <span class="live-badge">
-                ● Live
-            </span>
-
-        </div>
-
-        <h3>Craig's Casino</h3>
-
-        <p>
-            A casino-themed development project with a standalone demo gallery. Play simplified slot games using virtual credits only, without accounts or backend services.
-        </p>
-
-        <p>
-            The original project explores ASP.NET Core, Unity, animation and game logic. This portfolio edition offers lightweight browser demos.
-        </p>
-
-        <div class="project-tech">
-            <span>ASP.NET</span>
-            <span>C#</span>
-            <span>UNITY</span>
-            <span>JavaScript</span>
-            <span>HTML</span>
-            <span>CSS</span>
-
-        </div>
-
-        <div class="project-actions">
-
-            <a class="button primary"
-               href="casino-demo.html"
-               target="_blank"
-               rel="noopener">
-                Play Casino Demos ↗
-            </a>
-
-
-        </div>
-
-    </article>
-        
-
-
-
-                    <!-- SMARTOPS -->
-                    <article class="card project-card featured-project">
-                        <div class="project-image">
-                            <a href="smartops.html" class="project-image-link" aria-label="Explore SmartOps">
-                                <div style="min-height:190px;background:linear-gradient(135deg,#071e2b,#14616a);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#fff;text-align:center;padding:25px">
-                                    <span style="font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-1px">Smart<span style="color:#67e3d1">Ops</span></span>
-                                    <span style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#b7e9e2">Open-source 4D Integration</span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="project-top">
-                            <span class="tag">4D 21 · .NET MAUI · HTTP/JSON · ASP.NET Core</span>
-                            <span class="live-badge">● Open Source</span>
-                        </div>
-                        <h3>SmartOps</h3>
-                        <p>
-                            An open-source integration kit demonstrating how established 4D database systems
-                            can connect directly to modern Android and iOS mobile applications.
-                        </p>
-                        <p>
-                            Includes a working 4D database and API, downloadable mobile builds, sample jobs,
-                            media synchronisation, and a browser-based questions editor.
-                        </p>
-                        <div class="project-tech">
-                            <span>4D</span><span>C#</span><span>.NET MAUI</span>
-                            <span>HTTP/JSON</span><span>ASP.NET Core</span><span>GitHub</span>
-                        </div>
-                        <div class="project-actions">
-                            <a class="button primary" href="smartops.html">Explore SmartOps ↗</a>
-                            <a class="button" href="https://github.com/craiggriffiths2007/SmartOps"
-                               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                        </div>
-                    </article>
-
-
-                    <!-- MYNOTES -->
-                    <article class="card project-card featured-project">
-                        <div class="project-image">
-                            <a href="https://mynotes.craiggriffiths.co.uk/"
-                               target="_blank" rel="noopener noreferrer"
-                               class="project-image-link" aria-label="Open MyNotes">
-                                <div style="min-height:190px;background:linear-gradient(135deg,#17375e,#2265a5);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:#fff;text-align:center;padding:25px">
-                                    <span style="font-size:clamp(32px,4vw,48px);font-weight:800;letter-spacing:-1px">MyNotes</span>
-                                    <span style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#dceafa">Your notes, your storage</span>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="project-top">
-                            <span class="tag">.NET MAUI · Blazor WebAssembly · Google Drive</span>
-                        </div>
-                        <h3>MyNotes</h3>
-                        <p>
-                            A personal note-taking application for Android phones and tablets,
-                            combining formatted reports, photographs, freehand drawings and videos
-                            in a calendar-based diary.
-                        </p>
-                        <p>
-                            Optional Google Drive synchronisation keeps notes available across devices
-                            using the user's own cloud storage. A browser-based interface provides
-                            access to synchronised notes, media, printing and downloads.
-                        </p>
-                        <div class="project-tech">
-                            <span>C#</span><span>.NET MAUI</span><span>Blazor WebAssembly</span>
-                            <span>SQLite</span><span>Google Drive API</span><span>OAuth 2.0</span>
-                        </div>
-                        <div class="project-actions" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px">
-                            <a class="button primary" href="https://mynotes.craiggriffiths.co.uk/"
-                               target="_blank" rel="noopener noreferrer">Open MyNotes ↗</a>
-                            <a class="button" href="https://github.com/craiggriffiths2007/MyNotes.Browser"
-                               target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                            <a href="https://play.google.com/store/apps/details?id=com.craiggriffiths.mynotes"
-                               target="_blank" rel="noopener noreferrer" aria-label="Get MyNotes on Google Play"><img src="https://glassops.co.uk/img/GetItOnGooglePlay.png" alt="Get it on Google Play" loading="lazy" style="height:48px;width:auto;display:block" /></a>
-                        </div>
-                    </article>
-
-                </div>
-
+                <p>Personal projects spanning web, mobile, databases and games.</p>
             </div>
-
-        </section>
-
-
-        <!-- EXPERIENCE
-        <section id="experience" class="section alt">
-
-            <div class="container">
-
-                <p class="section-label"></p>
-
-                <h2>Career</h2>
-
-                <div class="timeline">
-
-                    <article>
-
-                        <h3>
-                            Software Engineer
-                            <span>· Club Systems International Ltd</span>
-                        </h3>
-
-                        <p class="muted">
-                            October 2022 – May 2024
-                        </p>
-
-                        <p>
-                            Worked on ClubV1 and HowDidiDo, developing and
-                            maintaining large-scale golf administration and
-                            handicap systems using modern .NET technologies
-                            and Azure DevOps.
-                        </p>
-
-                    </article>
-
-
-                    <article>
-
-                        <h3>
-                            Software Engineer
-                            <span>· Martindale's Limited</span>
-                        </h3>
-
-                        <p class="muted">
-                            August 2011 – November 2019
-                        </p>
-
-                        <p>
-                            Built software for manufacturing and field operations,
-                            including C# and Xamarin mobile applications and
-                            integrations with 4D database systems.
-                        </p>
-
-                    </article>
-
-
-                    <article>
-
-                        <h3>
-                            Software Engineer
-                            <span>· Tailored Limited</span>
-                        </h3>
-
-                        <p class="muted">
-                            April 2005 – August 2011
-                        </p>
-
-                        <p>
-                            Developed eCommerce systems, web applications and
-                            native Windows Mobile software using C++, MFC,
-                            JavaScript and database-backed services.
-                        </p>
-
-                    </article>
-
-                </div>
-
-            </div>
-
-        </section>-->
-        <!-- CONTACT -->
-        <section id="contact" class="section contact-section">
-
-            <div class="container narrow">
-                <br />
-                <p class="section-label">Contact</p>
-
-                <h2>Get in touch</h2>
-
-                <p>
-                    If you’d like to discuss a software development opportunity
-                    or one of my projects, you can find me on GitHub or LinkedIn.
-                </p>
-
-                <div class="actions center">
-
-                    <a class="button primary"
-                       href="https://github.com/craiggriffiths2007"
-                       target="_blank"
-                       rel="noreferrer">
-                        GitHub profile
+            <section class="feature-section" aria-labelledby="glassops-heading">
+                <div class="go-wrap feature-grid">
+                    <div class="copy">
+                        <h3 id="glassops-heading">Glass Ops</h3>
+                        <p>A cross-platform field operations system for the glazing repair industry, connecting head-office teams with surveyors, fitters and field staff.</p>
+                        <ul class="checks">
+                            <li>Diary scheduling, surveys, fitting, photographs, drawings and signatures</li>
+                            <li>Health and safety checks, customer records, multi-tenancy and secure mobile synchronisation</li>
+                            <li>C#, .NET MAUI, ASP.NET Core, EF Core, SQL Server and SQLite</li>
+                        </ul>
+                        <a class="text-link" href="https://glassops.co.uk/">Visit Glass Ops <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <a class="project-visual" href="https://glassops.co.uk/">
+                        <img src="Images/glassops.png" alt="Glass Ops website" loading="lazy" />
                     </a>
-
-                    <a class="button"
-                       href="https://www.linkedin.com/in/craig-griffiths-4142313aa/"
-                       target="_blank"
-                       rel="noreferrer">
-                        LinkedIn profile
-                    </a>
-
                 </div>
-                <br />
-            </div>
+            </section>
 
+            <section class="feature-section alternate" aria-labelledby="casino-heading">
+                <div class="go-wrap feature-grid reverse">
+                    <div class="copy">
+                        <h3 id="casino-heading">Craig’s Casino</h3>
+                        <p>A casino-themed development project and browser demo gallery. The demos use virtual credits and run without accounts or backend services.</p>
+                        <ul class="checks"><li>ASP.NET Core, Unity, animation and JavaScript game logic</li></ul>
+                        <a class="text-link" href="casino-demo.html">Play the browser demos <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <a class="project-visual" href="casino-demo.html">
+                        <img src="Images/casino.png" alt="Craig’s Casino demo gallery" loading="lazy" />
+                    </a>
+                </div>
+            </section>
+
+            <section class="feature-section" aria-labelledby="smartops-heading">
+                <div class="go-wrap feature-grid">
+                    <div class="copy">
+                        <h3 id="smartops-heading">SmartOps</h3>
+                        <p>An open-source integration kit that connects established 4D databases to Android and iOS apps.</p>
+                        <ul class="checks">
+                            <li>Working 4D database and HTTP/JSON API with sample jobs</li>
+                            <li>Downloadable .NET MAUI builds, media synchronisation and a browser-based questions editor</li>
+                        </ul>
+                        <div class="project-links">
+                            <a class="text-link" href="smartops.html">Explore SmartOps <span aria-hidden="true">↗</span></a>
+                            <a class="text-link" href="https://github.com/craiggriffiths2007/SmartOps">GitHub <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                    <a class="project-visual project-wordmark smartops" href="smartops.html">
+                        <strong>Smart<span>Ops</span></strong>
+                        <small>Open-source 4D integration</small>
+                    </a>
+                </div>
+            </section>
+
+            <section class="feature-section alternate" aria-labelledby="mynotes-heading">
+                <div class="go-wrap feature-grid reverse">
+                    <div class="copy">
+                        <h3 id="mynotes-heading">MyNotes</h3>
+                        <p>A personal diary for Android phones and tablets, with formatted notes, photographs, freehand drawings and videos.</p>
+                        <ul class="checks">
+                            <li>Optional Google Drive sync using your own storage</li>
+                            <li>Browser access for viewing, printing and downloading notes</li>
+                            <li>.NET MAUI, Blazor WebAssembly and SQLite</li>
+                        </ul>
+                        <div class="project-links">
+                            <a class="text-link" href="https://mynotes.craiggriffiths.co.uk/">Open MyNotes <span aria-hidden="true">↗</span></a>
+                            <a class="text-link" href="https://github.com/craiggriffiths2007/MyNotes.Browser">GitHub <span aria-hidden="true">↗</span></a>
+                            <a class="text-link" href="https://play.google.com/store/apps/details?id=com.craiggriffiths.mynotes">Google Play <span aria-hidden="true">↗</span></a>
+                        </div>
+                    </div>
+                    <a class="project-visual project-wordmark mynotes" href="https://mynotes.craiggriffiths.co.uk/">
+                        <strong>MyNotes</strong>
+                        <small>Your notes, your storage</small>
+                    </a>
+                </div>
+            </section>
+        </div>
+
+        <section id="contact" class="closing" aria-labelledby="contact-heading">
+            <div class="go-wrap closing-box">
+                <h2 id="contact-heading">Get in touch</h2>
+                <p>Find me on GitHub or LinkedIn to discuss a software development opportunity or one of my projects.</p>
+                <div class="project-links">
+                    <a class="text-link" href="https://github.com/craiggriffiths2007">GitHub <span aria-hidden="true">↗</span></a>
+                    <a class="text-link" href="https://www.linkedin.com/in/craig-griffiths-4142313aa/">LinkedIn <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
         </section>
-        <br /><br /><br />
     </main>
 
-
-    <footer>
-
-        <div class="container footer-content">
-
-            <span>
-                © <span id="year"></span> Craig Griffiths
-            </span>
-
-            <span>
-                <a class="footer-link" href="privacy.html">Privacy</a>
-            </span>
-
+    <footer class="site-footer">
+        <div class="go-wrap">
+            <span>© <span id="year"></span> Craig Griffiths</span>
+            <a href="privacy.html">Privacy</a>
         </div>
-
     </footer>
-
-
-    <script>
-                document.getElementById('year').textContent =
-                    new Date().getFullYear();
-    </script>
-
-    <script src="theme.js"></script>
-    <script src="lib/three.min.js"></script>
-    <script src="hero3d.js"></script>
-
 </body>
 </html>
