@@ -14,22 +14,22 @@
     --scheme-heading: "Segoe UI", Arial, sans-serif;
 }
 
-:root[data-home-theme="christmas"] {
-    color-scheme: dark;
-    --ink: #f4eee4;
-    --muted: #d6d5cf;
-    --frame: #1d3536;
-    --accent: #f4cf86;
-    --line: #344344;
-    --page: #10181d;
-    --alternate: #172b2d;
-    --nav: #11191d;
-    --winter-background: linear-gradient(90deg, #0c171ade 5%, #0c171a9e 42%, #0c171a14 78%),
-            url("Images/christmas-town-centre.webp") center / cover, #122123;
-    --button: #8c3448;
-    --button-hover: #a54357;
-    --scheme-heading: Georgia, "Times New Roman", serif;
-}
+    :root[data-home-theme="christmas"] {
+        color-scheme: dark;
+        --ink: #f4eee4;
+        --muted: #d6d5cf;
+        --frame: #1d3536;
+        --accent: #f4cf86;
+        --accent: #f4cf86;
+        --line: #344344;
+        --page: #10181d;
+        --alternate: #172b2d;
+        --nav: #11191d;
+        --winter-background: linear-gradient(90deg, #0c171ade 5%, #0c171a9e 42%, #0c171a14 78%), url("Images/Snowy Winter Coffeehouse Alley.png") center / cover, #122123;
+        --button: #8c3448;
+        --button-hover: #a54357;
+        --scheme-heading: Georgia, "Times New Roman", serif;
+    }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
