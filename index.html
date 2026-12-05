@@ -26,8 +26,14 @@
 
     <link rel="stylesheet" href="home.css?v=20261205-2" />
     <script src="theme.js?v=20261205"></script>
+    <style>
+        #christmas-snow { display:none; position:fixed; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+        [data-home-theme="christmas"] #christmas-snow { display:block; }
+        @media (prefers-reduced-motion:reduce) { #christmas-snow { display:none !important; } }
+    </style>
 </head>
 <body>
+    <canvas id="christmas-snow" aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
         <div class="go-wrap navigation">
@@ -194,5 +200,70 @@
             <a href="privacy.html">Privacy</a>
         </div>
     </footer>
+    <script>
+    (() => {
+        const canvas = document.getElementById('christmas-snow');
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        const motion = matchMedia('(prefers-reduced-motion: reduce)');
+        const random = (min, max) => min + Math.random() * (max - min);
+        let width, height, flakes = [], frame = 0, last = 0, elapsed = 0;
+        function resize() {
+            width = window.innerWidth;
+            height = window.innerHeight;
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.round(width * dpr);
+            canvas.height = Math.round(height * dpr);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            flakes = Array.from({length:250}, () => ({
+                x:random(0,width), y:random(0,height), radius:random(0.5,1.6),
+                speed:random(0.1,2), wind:random(-0.5,0), opacity:random(0.8,1)
+            }));
+        }
+        function active() {
+            return document.documentElement.dataset.homeTheme === 'christmas' && !motion.matches && !document.hidden;
+        }
+        function draw(now) {
+            frame = 0;
+            if (!active()) return;
+            const step = last ? Math.min((now-last)*60/1000,3) : 0;
+            last = now;
+            elapsed += step;
+            const change = elapsed >= 250;
+            if (change) elapsed %= 250;
+            ctx.clearRect(0,0,width,height);
+            ctx.fillStyle = '#dee4fd';
+            for (const f of flakes) {
+                if (change) { f.wind = random(-0.5,0); f.speed = random(0.1,2); }
+                f.x += f.wind * step;
+                f.y += f.speed * step;
+                if (f.x < -f.radius) f.x = width + f.radius;
+                if (f.y > height + f.radius) { f.y = -f.radius; f.x = random(0,width); }
+                ctx.globalAlpha = f.opacity;
+                ctx.beginPath();
+                ctx.arc(f.x,f.y,f.radius,0,Math.PI*2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+            frame = requestAnimationFrame(draw);
+        }
+        function sync() {
+            if (active()) {
+                if (!frame) { last = 0; frame = requestAnimationFrame(draw); }
+            } else {
+                cancelAnimationFrame(frame);
+                frame = 0;
+                last = 0;
+                ctx.clearRect(0,0,width,height);
+            }
+        }
+        resize();
+        window.addEventListener('resize',resize);
+        document.addEventListener('visibilitychange',sync);
+        motion.addEventListener('change',sync);
+        new MutationObserver(sync).observe(document.documentElement,{attributes:true,attributeFilter:['data-home-theme']});
+        sync();
+    })();
+    </script>
 </body>
 </html>
