@@ -200,7 +200,7 @@ section[id], #projects { scroll-margin-top: 20px; }
 .workflow-panel { border: 1px solid #567b7b; background: var(--frame); }
 .workflow-steps {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 12px;
     margin: 0;
     padding: 20px 8px;
@@ -285,7 +285,7 @@ section[id], #projects { scroll-margin-top: 20px; }
     .hero-grid, .feature-grid { grid-template-columns: 1fr; }
     .reverse .copy, .reverse .project-visual { grid-area: auto; }
     .computer-scene { width: min(100%, 490px); justify-self: center; }
-    .workflow-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 16px; }
+    .workflow-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
     [data-home-theme="christmas"] .workflow-section { padding-bottom: 45px; }
     [data-home-theme="christmas"] .go-hero { min-height: 0; }
     [data-home-theme="christmas"] body::before { background-position: center, 67% center; }
