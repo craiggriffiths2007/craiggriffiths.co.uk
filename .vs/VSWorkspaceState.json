@@ -3,9 +3,10 @@
     "",
     "\\games",
     "\\games\\phoenix-slots",
+    "\\games\\phoenix-slots\\assets",
     "\\Images",
-    "\\Images\\casino-cards",
-    "\\lib"
+    "\\Images\\casino-cards"
   ],
+  "SelectedNode": "\\games\\phoenix-slots\\assets\\phoenix-drop.ogg",
   "PreviewInSolutionExplorer": false
 }
