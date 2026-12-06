@@ -17,9 +17,8 @@
 <body>
   <div id="game">
     <canvas id="unity-canvas" tabindex="0" aria-label="Tempest Temple game"></canvas>
-    <button id="fullscreen" type="button" aria-label="Device fullscreen" title="Device fullscreen" disabled>⛶</button>
     <div id="loading" role="status"><progress id="progress" max="1" value="0"></progress><p id="message">Entering the underwater temple…</p></div>
-    
+    <button id="fullscreen" type="button" aria-label="Device fullscreen" title="Device fullscreen" disabled>⛶</button>
   </div>
   <script>
     let unityInstance;
@@ -38,18 +37,17 @@
     const loading=document.getElementById('loading');
     const fail=error=>{loading.style.display='flex';document.getElementById('progress').hidden=true;document.getElementById('message').textContent='Unable to load Tempest Temple. '+String(error);};
     const script=document.createElement('script');
-    script.src='Build/cc4b5683ca08d767150651acfb35aa57.loader.js';
+    script.src='Build/9be75d4f8c794ba1f3f14c8db05b385a.loader.js';
     script.onerror=()=>fail('Reload the page and try again.');
     script.onload=()=>createUnityInstance(document.getElementById('unity-canvas'),{
-      dataUrl:'Build/9c3577c112c3588227d468c7737736ea.data',frameworkUrl:'Build/1030d5a0063f2a60fee9bfda09debb50.framework.js',codeUrl:'Build/968c6d670005cf4788227d1d393d0d30.wasm',
+      dataUrl:'Build/99770154d7ec0c4235ec1ecbd97dc9a7.data',frameworkUrl:'Build/1030d5a0063f2a60fee9bfda09debb50.framework.js',codeUrl:'Build/c06b895c5d04c0fe7e2c7a32972eedc7.wasm',
       streamingAssetsUrl:'StreamingAssets',companyName:'Craigs Casino',productName:'Tempest Temple Demo',productVersion:'1.0',
       showBanner:(message,type)=>{if(type==='error')fail(message);}
     },progress=>{document.getElementById('progress').value=progress;}).then(instance=>{
       unityInstance=instance;loading.style.display='none';document.getElementById('fullscreen').disabled=false;
     }).catch(fail);
-    document.getElementById('fullscreen').addEventListener('click',()=>{if(unityInstance)unityInstance.SetFullscreen(1);});
     document.body.appendChild(script);
-    
+    document.getElementById('fullscreen').addEventListener('click',()=>{if(unityInstance)unityInstance.SetFullscreen(1);});
   </script>
 </body>
 </html>
