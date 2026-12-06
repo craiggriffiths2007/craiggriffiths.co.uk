@@ -22,6 +22,7 @@ h1{margin:10px 0;font-size:clamp(2rem,5vw,3rem)}.hero p{max-width:700px;margin:1
 button{cursor:pointer;font:inherit}.play{border:0;background:linear-gradient(#b4fa85,#4fb936);padding:9px 15px;border-radius:30px;font-size:.8rem;font-weight:900;color:#12210c}
 .head{display:flex;align-items:center;justify-content:space-between}.close{color:white;border:1px solid #75839c;border-radius:8px;background:transparent;padding:5px 10px}
 .game-dialog{width:min(1280px,calc(100% - 24px),calc((100dvh - 90px) * var(--game-ratio) + 26px));max-width:none;max-height:calc(100% - 24px);padding:12px;border:1px solid #b68f49;border-radius:12px;background:#101925;color:inherit}
+.game-actions{display:flex;gap:8px;align-items:center}.game-dialog:fullscreen,.game-dialog.expanded{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:8px;border:0;border-radius:0;display:flex;flex-direction:column}.game-dialog.expanded{position:fixed;inset:0}.game-dialog:fullscreen .game-frame,.game-dialog.expanded .game-frame{flex:1;min-height:0;height:0;aspect-ratio:auto}
 .game-dialog::backdrop{background:#000d}.game-dialog .head{gap:12px;margin-bottom:8px}.game-dialog h2{margin:0}
 .game-frame{display:block;width:100%;aspect-ratio:var(--game-ratio);border:0;background:#080c15}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -56,12 +57,32 @@ button{cursor:pointer;font:inherit}.play{border:0;background:linear-gradient(#b4
 </div>
 </section></main>
 <dialog class="game-dialog" id="demoDialog" aria-labelledby="demoTitle">
-<div class="head"><h2 id="demoTitle"></h2><form method="dialog"><button class="close" autofocus>Close game</button></form></div>
+<div class="head"><h2 id="demoTitle"></h2><div class="game-actions"><button class="close" id="fullscreenGame" type="button" aria-label="Toggle fullscreen">⛶ Fullscreen</button><form method="dialog"><button class="close" autofocus>Close game</button></form></div></div>
 </dialog>
 <script>
 'use strict';
 const gameDialog = document.getElementById('demoDialog');
 const gameTitle = document.getElementById('demoTitle');
+const fullscreenGame = document.getElementById('fullscreenGame');
+function updateFullscreenLabel() {
+    fullscreenGame.textContent = document.fullscreenElement === gameDialog || gameDialog.classList.contains('expanded') ? '⛶ Exit fullscreen' : '⛶ Fullscreen';
+}
+fullscreenGame.addEventListener('click', async () => {
+    if (document.fullscreenElement === gameDialog) {
+        await document.exitFullscreen();
+    } else if (gameDialog.classList.contains('expanded')) {
+        gameDialog.classList.remove('expanded');
+    } else {
+        try {
+            if (!gameDialog.requestFullscreen) throw new Error('Fullscreen unavailable');
+            await gameDialog.requestFullscreen();
+        } catch {
+            gameDialog.classList.add('expanded');
+        }
+    }
+    updateFullscreenLabel();
+});
+document.addEventListener('fullscreenchange', updateFullscreenLabel);
 
 for (const link of document.querySelectorAll('#games .play')) {
     link.addEventListener('click', event => {
@@ -82,7 +103,12 @@ for (const link of document.querySelectorAll('#games .play')) {
         gameDialog.showModal();
     });
 }
-gameDialog.addEventListener('close', () => gameDialog.querySelector('iframe')?.remove());
+gameDialog.addEventListener('close', () => {
+    if (document.fullscreenElement === gameDialog) document.exitFullscreen().catch(() => {});
+    gameDialog.classList.remove('expanded');
+    gameDialog.querySelector('iframe')?.remove();
+    updateFullscreenLabel();
+});
 </script>
 </body>
 </html>
