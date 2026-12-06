@@ -13,6 +13,29 @@ const shape=new THREE.Shape();
 const M=(x,y)=>shape.moveTo((x-615)/200,(620-y)/200), L=(x,y)=>shape.lineTo((x-615)/200,(620-y)/200), C=(a,b,c,d,e,f)=>shape.bezierCurveTo((a-615)/200,(620-b)/200,(c-615)/200,(620-d)/200,(e-615)/200,(620-f)/200);
 M(586,441);C(520,365,440,327,350,327);C(180,327,50,455,50,620);C(50,785,180,910,350,910);C(460,910,535,828,591,738);C(650,850,750,913,880,913);C(1050,913,1182,780,1182,620);L(1178,577);L(863,577);L(813,676);L(1054,676);C(1020,752,960,797,880,797);C(770,797,710,718,679,598);C(735,500,790,444,880,444);C(950,444,1005,478,1032,523);L(1162,523);C(1115,405,1005,325,880,325);C(740,325,650,410,560,568);C(480,700,420,790,330,790);C(240,790,168,710,168,620);C(168,520,250,443,350,443);C(410,443,460,470,495,514);L(586,441);shape.closePath();
 const geo=new THREE.ExtrudeGeometry(shape,{depth:.24,bevelEnabled:true,bevelThickness:.018,bevelSize:.018,bevelSegments:4,curveSegments:48});geo.translate(0,0,-.12);
+// Average adjacent side-face normals while preserving sharp corners and flat caps.
+const positions=geo.getAttribute('position'), normals=geo.getAttribute('normal');
+const buckets=new Map();
+const key=i=>[positions.getX(i),positions.getY(i),positions.getZ(i)].map(v=>Math.round(v*100000)).join(',');
+for(const part of geo.groups){
+    if(part.materialIndex!==1)continue;
+    for(let i=part.start;i<part.start+part.count;i++){
+        const k=key(i);
+        if(!buckets.has(k))buckets.set(k,[]);
+        buckets.get(k).push(new THREE.Vector3().fromBufferAttribute(normals,i));
+    }
+}
+for(const part of geo.groups){
+    if(part.materialIndex!==1)continue;
+    for(let i=part.start;i<part.start+part.count;i++){
+        const original=new THREE.Vector3().fromBufferAttribute(normals,i);
+        const smooth=new THREE.Vector3();
+        for(const n of buckets.get(key(i)))if(original.dot(n)>0.75)smooth.add(n);
+        smooth.normalize();
+        normals.setXYZ(i,smooth.x,smooth.y,smooth.z);
+    }
+}
+normals.needsUpdate=true;
 // Single glossy blue material.
 const material=new THREE.MeshStandardMaterial({color:0x176ac4,metalness:0.32,roughness:0.27});
 group.add(new THREE.Mesh(geo,material));
