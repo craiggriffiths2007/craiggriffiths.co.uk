@@ -9,10 +9,12 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#061926;col
 canvas{display:block;width:100%;height:100%;outline:none}
 #loading{position:absolute;inset:0;display:grid;place-content:center;gap:14px;text-align:center}
 progress{width:min(70vw,360px);accent-color:#3587e8}
+ #fullscreen{position:absolute;top:8px;right:8px;z-index:10;width:38px;height:38px;padding:0;border:1px solid #ffffff77;border-radius:5px;background:#102030bb;color:#fff;font:26px Arial,sans-serif;cursor:pointer}#fullscreen:disabled{visibility:hidden}
 </style>
 </head>
 <body>
 <canvas id="unity-canvas" tabindex="0" aria-label="Reel Catch game"></canvas>
+<button id="fullscreen" type="button" aria-label="Device fullscreen" title="Device fullscreen" disabled>⛶</button>
 <div id="loading" role="status"><div id="message">Loading Reel Catch…</div><progress id="progress" max="1" value="0"></progress></div>
 <script>
 const canvas = document.getElementById("unity-canvas");
@@ -33,7 +35,12 @@ loader.onload = () => createUnityInstance(canvas, {
     productName: "ReelCatch Demo",
     productVersion: "1.0",
     showBanner: (message, type) => { if (type === "error") fail(message); }
-}, value => progress.value = value).then(() => loading.style.display = "none").catch(fail);
+}, value => progress.value = value).then(instance => {
+    loading.style.display = "none";
+    const fullscreen = document.getElementById("fullscreen");
+    fullscreen.disabled = false;
+    fullscreen.onclick = () => instance.SetFullscreen(1);
+}).catch(fail);
 document.body.appendChild(loader);
 </script>
 </body>
