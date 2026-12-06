@@ -13,6 +13,9 @@ html, body {width:100%;height:100%;margin:0;padding:0;overflow:hidden;}
 #unity-footer {position:absolute;top:8px;right:8px;z-index:10;}
 #unity-logo-title-footer, #unity-build-title {display:none;}
 #unity-fullscreen-button {background-color:#21122488;border-radius:4px;}
+#unity-footer, .unity-mobile #unity-footer {display:block!important;position:absolute;top:8px;right:8px;z-index:10;height:auto;}
+#unity-footer #unity-fullscreen-button {display:grid!important;place-items:center;width:38px;height:38px;padding:0;border:1px solid #ffffff77;border-radius:5px;background:#102030bb;color:#fff;font:26px Arial,sans-serif;cursor:pointer;float:none;}
+#unity-fullscreen-button:disabled {visibility:hidden;}
 </style>
 </head>
   <body>
@@ -31,7 +34,7 @@ html, body {width:100%;height:100%;margin:0;padding:0;overflow:hidden;}
       <div id="unity-warning"> </div>
       <div id="unity-footer">
         <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
+        <button id="unity-fullscreen-button" type="button" aria-label="Device fullscreen" title="Device fullscreen" disabled>⛶</button>
         <div id="unity-build-title">Candy Cascade Demo</div>
       </div>
     </div>
@@ -142,6 +145,7 @@ html, body {width:100%;height:100%;margin:0;padding:0;overflow:hidden;}
             loadingContainer.style.display = "none";
           }
         }).then((unityInstance) => {
+                document.querySelector("#unity-fullscreen-button").disabled = false;
                 document.querySelector("#unity-fullscreen-button").onclick = () => {
                   unityInstance.SetFullscreen(1);
                 };

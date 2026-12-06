@@ -57,7 +57,7 @@ button{cursor:pointer;font:inherit}.play{border:0;background:linear-gradient(#b4
 </div>
 </section></main>
 <dialog class="game-dialog" id="demoDialog" aria-labelledby="demoTitle">
-<div class="head"><h2 id="demoTitle"></h2><div class="game-actions"><button class="close" id="fullscreenGame" type="button" aria-label="Toggle fullscreen">⛶ Fullscreen</button><form method="dialog"><button class="close" autofocus>Close game</button></form></div></div>
+<div class="head"><h2 id="demoTitle"></h2><div class="game-actions"><button class="close" id="fullscreenGame" type="button" aria-label="Expand game in browser">⛶ Expand</button><form method="dialog"><button class="close" autofocus>Close game</button></form></div></div>
 </dialog>
 <script>
 'use strict';
@@ -65,24 +65,14 @@ const gameDialog = document.getElementById('demoDialog');
 const gameTitle = document.getElementById('demoTitle');
 const fullscreenGame = document.getElementById('fullscreenGame');
 function updateFullscreenLabel() {
-    fullscreenGame.textContent = document.fullscreenElement === gameDialog || gameDialog.classList.contains('expanded') ? '⛶ Exit fullscreen' : '⛶ Fullscreen';
+    const expanded = gameDialog.classList.contains('expanded');
+    fullscreenGame.textContent = expanded ? '⛶ Restore' : '⛶ Expand';
+    fullscreenGame.setAttribute('aria-pressed', String(expanded));
 }
-fullscreenGame.addEventListener('click', async () => {
-    if (document.fullscreenElement === gameDialog) {
-        await document.exitFullscreen();
-    } else if (gameDialog.classList.contains('expanded')) {
-        gameDialog.classList.remove('expanded');
-    } else {
-        try {
-            if (!gameDialog.requestFullscreen) throw new Error('Fullscreen unavailable');
-            await gameDialog.requestFullscreen();
-        } catch {
-            gameDialog.classList.add('expanded');
-        }
-    }
+fullscreenGame.addEventListener('click', () => {
+    gameDialog.classList.toggle('expanded');
     updateFullscreenLabel();
 });
-document.addEventListener('fullscreenchange', updateFullscreenLabel);
 
 for (const link of document.querySelectorAll('#games .play')) {
     link.addEventListener('click', event => {
@@ -104,7 +94,6 @@ for (const link of document.querySelectorAll('#games .play')) {
     });
 }
 gameDialog.addEventListener('close', () => {
-    if (document.fullscreenElement === gameDialog) document.exitFullscreen().catch(() => {});
     gameDialog.classList.remove('expanded');
     gameDialog.querySelector('iframe')?.remove();
     updateFullscreenLabel();
