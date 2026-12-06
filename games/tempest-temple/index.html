@@ -17,7 +17,7 @@
   <div id="game">
     <canvas id="unity-canvas" tabindex="0" aria-label="Tempest Temple game"></canvas>
     <div id="loading" role="status"><progress id="progress" max="1" value="0"></progress><p id="message">Entering the underwater temple…</p></div>
-    <button id="fullscreen" type="button" aria-label="Enter fullscreen">FULLSCREEN</button>
+    
   </div>
   <script>
     let unityInstance;
@@ -46,7 +46,7 @@
       unityInstance=instance;loading.style.display='none';
     }).catch(fail);
     document.body.appendChild(script);
-    document.getElementById('fullscreen').addEventListener('click',()=>{if(unityInstance)unityInstance.SetFullscreen(1);});
+    
   </script>
 </body>
 </html>
