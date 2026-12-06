@@ -11,11 +11,13 @@
     #loading h1{font-size:clamp(24px,5vw,40px);letter-spacing:3px;margin:0}progress{width:min(70%,330px);accent-color:#e8cd85}
     #message{max-width:620px;text-align:center;padding:0 24px;color:#d8f4f5;line-height:1.5}
     #fullscreen{position:absolute;right:12px;top:10px;border:1px solid #a6d8d7;background:#032638cc;color:#e0f5ef;padding:7px 10px;border-radius:4px;cursor:pointer}
+      #fullscreen{z-index:10;font:26px Arial,sans-serif;width:38px;height:38px;padding:0}#fullscreen:disabled{visibility:hidden}
   </style>
 </head>
 <body>
   <div id="game">
     <canvas id="unity-canvas" tabindex="0" aria-label="Tempest Temple game"></canvas>
+    <button id="fullscreen" type="button" aria-label="Device fullscreen" title="Device fullscreen" disabled>⛶</button>
     <div id="loading" role="status"><progress id="progress" max="1" value="0"></progress><p id="message">Entering the underwater temple…</p></div>
     
   </div>
@@ -43,8 +45,9 @@
       streamingAssetsUrl:'StreamingAssets',companyName:'Craigs Casino',productName:'Tempest Temple Demo',productVersion:'1.0',
       showBanner:(message,type)=>{if(type==='error')fail(message);}
     },progress=>{document.getElementById('progress').value=progress;}).then(instance=>{
-      unityInstance=instance;loading.style.display='none';
+      unityInstance=instance;loading.style.display='none';document.getElementById('fullscreen').disabled=false;
     }).catch(fail);
+    document.getElementById('fullscreen').addEventListener('click',()=>{if(unityInstance)unityInstance.SetFullscreen(1);});
     document.body.appendChild(script);
     
   </script>
