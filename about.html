@@ -14,17 +14,10 @@ const M=(x,y)=>shape.moveTo((x-615)/200,(620-y)/200), L=(x,y)=>shape.lineTo((x-6
 M(586,441);C(520,365,440,327,350,327);C(180,327,50,455,50,620);C(50,785,180,910,350,910);C(460,910,535,828,591,738);C(650,850,750,913,880,913);C(1050,913,1182,780,1182,620);L(1178,577);L(863,577);L(813,676);L(1054,676);C(1020,752,960,797,880,797);C(770,797,710,718,679,598);C(735,500,790,444,880,444);C(950,444,1005,478,1032,523);L(1162,523);C(1115,405,1005,325,880,325);C(740,325,650,410,560,568);C(480,700,420,790,330,790);C(240,790,168,710,168,620);C(168,520,250,443,350,443);C(410,443,460,470,495,514);L(586,441);shape.closePath();
 const geo=new THREE.ExtrudeGeometry(shape,{depth:.24,bevelEnabled:true,bevelThickness:.018,bevelSize:.018,bevelSegments:4,curveSegments:48});geo.translate(0,0,-.12);
 // Evaluate the gradient per fragment, not per triangle vertex.
-const face=new THREE.MeshBasicMaterial({color:0xffffff});
-face.onBeforeCompile=shader=>{
- shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 logoPosition;').replace('#include <begin_vertex>','#include <begin_vertex>\nlogoPosition=position;');
- shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 logoPosition;').replace('#include <color_fragment>',`#include <color_fragment>
- float center=exp(-pow(logoPosition.x/0.95,2.0));
- vec3 blue=mix(vec3(0.008,0.045,0.28),vec3(0.0,0.20,0.78),0.45+0.25*cos(logoPosition.y*1.8));
- diffuseColor.rgb=mix(blue,vec3(0.0,0.78,1.0),center);`);
-};
-const edge=new THREE.MeshStandardMaterial({color:0x0755b5,metalness:0.05,roughness:0.65});
-group.add(new THREE.Mesh(geo,[face,edge]));
-scene.add(new THREE.HemisphereLight(0xcceeff,0x26355d,2.2));for(const [x,y,z,c,intensity] of [[-4,5,6,0xffffff,3],[4,1,3,0x39cfff,2],[0,3,-4,0x397bff,3]]){const l=new THREE.DirectionalLight(c,intensity);l.position.set(x,y,z);scene.add(l)}
+const material=new THREE.MeshStandardMaterial({color:0x176ac4,metalness:0.32,roughness:0.27});
+group.add(new THREE.Mesh(geo,material));
+scene.add(new THREE.HemisphereLight(0xffffff,0x46566e,1.7));
+for(const [x,y,z,intensity] of [[-4,5,6,3.2],[4,1,3,1.4],[0,3,-4,2.5]]){const l=new THREE.DirectionalLight(0xffffff,intensity);l.position.set(x,y,z);scene.add(l)}
 function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=Math.max(9,6.3/(2*Math.tan(THREE.MathUtils.degToRad(17.5))*camera.aspect));camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();stage.append(renderer.domElement);renderer.render(scene,camera);fallback.hidden=true;
 let running=!matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0;renderer.setAnimationLoop(t=>{const dt=last?Math.min((t-last)/1000,.05):0;last=t;if(running)group.rotation.y+=dt*.48;renderer.render(scene,camera)});
 }catch(e){console.warn('3D logo unavailable',e)}
