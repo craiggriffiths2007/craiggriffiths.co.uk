@@ -1,9 +1,9 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>About | Craig Griffiths</title><link rel="icon" href="Images/CG-clean-128.png"><style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,#10294b,#050b16 65%);color:#eef5ff;font:16px system-ui,sans-serif;min-height:100vh;text-align:center}header{text-align:left;padding:24px max(24px,5vw)}a{color:#9bdcff;text-decoration:none}a:hover{text-decoration:underline}main{max-width:900px;margin:auto;padding:0 24px 48px}#stage{height:clamp(240px,48vh,480px);position:relative}#stage canvas{display:block;width:100%;height:100%}#fallback{position:absolute;inset:0;margin:auto;width:min(80%,500px);height:100%;object-fit:contain}h1{font-size:clamp(32px,5vw,54px);margin:12px 0}p{color:#b7c8db;line-height:1.7;max-width:580px;margin:12px auto}button{background:#142b45;color:#e8f5ff;border:1px solid #426487;border-radius:6px;padding:8px 16px;cursor:pointer}button:disabled{opacity:.5} </style></head><body><header><a href="index.html">← Home</a></header><main><div id="stage" role="img" aria-label="Three-dimensional blue CG infinity logo"><img id="fallback" src="Images/CG-clean-128.png" alt="CG logo"></div><h1>Craig Griffiths</h1><p>Manchester-based .NET software developer.</p><p>Practical software for real-world problems. Building applications across web, desktop and mobile.</p><p><a href="index.html#projects">Explore my projects</a></p></main>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 40%,#10294b,#050b16 65%);color:#eef5ff;font:16px system-ui,sans-serif;min-height:100vh;text-align:center}header{text-align:left;padding:24px max(24px,5vw)}a{color:#9bdcff;text-decoration:none}a:hover{text-decoration:underline}main{max-width:900px;margin:auto;padding:0 24px 48px}#stage{height:clamp(240px,48vh,480px);position:relative}#stage canvas{display:block;width:100%;height:100%}h1{font-size:clamp(32px,5vw,54px);margin:12px 0}p{color:#b7c8db;line-height:1.7;max-width:580px;margin:12px auto}button{background:#142b45;color:#e8f5ff;border:1px solid #426487;border-radius:6px;padding:8px 16px;cursor:pointer}button:disabled{opacity:.5} </style></head><body><header><a href="index.html">← Home</a></header><main><div id="stage" role="img" aria-label="Three-dimensional blue CG infinity logo"></div><h1>Craig Griffiths</h1><p>Manchester-based .NET software developer.</p><p>Practical software for real-world problems. Building applications across web, desktop and mobile.</p><p><a href="index.html#projects">Explore my projects</a></p></main>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-const stage=document.querySelector('#stage'), fallback=document.querySelector('#fallback');
+const stage=document.querySelector('#stage');
 try {
 const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(35,1,.1,100);camera.position.set(0,0,9);
@@ -13,12 +13,27 @@ const shape=new THREE.Shape();
 const M=(x,y)=>shape.moveTo((x-615)/200,(620-y)/200), L=(x,y)=>shape.lineTo((x-615)/200,(620-y)/200), C=(a,b,c,d,e,f)=>shape.bezierCurveTo((a-615)/200,(620-b)/200,(c-615)/200,(620-d)/200,(e-615)/200,(620-f)/200);
 M(586,441);C(520,365,440,327,350,327);C(180,327,50,455,50,620);C(50,785,180,910,350,910);C(460,910,535,828,591,738);C(650,850,750,913,880,913);C(1050,913,1182,780,1182,620);L(1178,577);L(863,577);L(813,676);L(1054,676);C(1020,752,960,797,880,797);C(770,797,710,718,679,598);C(735,500,790,444,880,444);C(950,444,1005,478,1032,523);L(1162,523);C(1115,405,1005,325,880,325);C(740,325,650,410,560,568);C(480,700,420,790,330,790);C(240,790,168,710,168,620);C(168,520,250,443,350,443);C(410,443,460,470,495,514);L(586,441);shape.closePath();
 const geo=new THREE.ExtrudeGeometry(shape,{depth:.24,bevelEnabled:true,bevelThickness:.018,bevelSize:.018,bevelSegments:4,curveSegments:48});geo.translate(0,0,-.12);
-// Evaluate the gradient per fragment, not per triangle vertex.
+// Single glossy blue material.
 const material=new THREE.MeshStandardMaterial({color:0x176ac4,metalness:0.32,roughness:0.27});
 group.add(new THREE.Mesh(geo,material));
 scene.add(new THREE.HemisphereLight(0xffffff,0x46566e,1.7));
 for(const [x,y,z,intensity] of [[-4,5,6,3.2],[4,1,3,1.4],[0,3,-4,2.5]]){const l=new THREE.DirectionalLight(0xffffff,intensity);l.position.set(x,y,z);scene.add(l)}
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=Math.max(9,6.3/(2*Math.tan(THREE.MathUtils.degToRad(17.5))*camera.aspect));camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();stage.append(renderer.domElement);renderer.render(scene,camera);fallback.hidden=true;
-let running=!matchMedia('(prefers-reduced-motion: reduce)').matches;let last=0;renderer.setAnimationLoop(t=>{const dt=last?Math.min((t-last)/1000,.05):0;last=t;if(running)group.rotation.y+=dt*.48;renderer.render(scene,camera)});
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=Math.max(9,6.3/(2*Math.tan(THREE.MathUtils.degToRad(17.5))*camera.aspect));camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(stage);resize();const running=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+group.scale.setScalar(running?0:1);
+renderer.render(scene,camera);
+stage.append(renderer.domElement);
+let start=null,last=null;
+renderer.setAnimationLoop(t=>{
+    if(start===null)start=t;
+    const dt=last===null?0:Math.min((t-last)/1000,.05);
+    last=t;
+    if(running){
+        const p=Math.min((t-start)/650,1);
+        const q=p-1;
+        group.scale.setScalar(1+2.2*q*q*q+1.2*q*q);
+        group.rotation.y+=dt*.48;
+    }
+    renderer.render(scene,camera);
+});
 }catch(e){console.warn('3D logo unavailable',e)}
 </script></body></html>
