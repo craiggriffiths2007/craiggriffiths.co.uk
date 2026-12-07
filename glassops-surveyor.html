@@ -1,44 +1,240 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GlassOps Surveyor | Mobile glazing surveys</title>
-<meta name="description" content="See how GlassOps Surveyor helps glazing teams manage appointments, record site evidence and complete survey reports from their phones.">
-<style>
-  :root{color-scheme:light;--ink:#102d49;--muted:#455d72;--paper:#f3f8fc;--line:#d4e3ef;--accent:#165b96}
-  *{box-sizing:border-box}
-  body{margin:0;font:1rem/1.6 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-  a{color:inherit}
-  a:focus-visible{outline:3px solid #d17716;outline-offset:5px}
-  .wrap{width:min(72rem,calc(100% - 2.5rem));margin-inline:auto}
-  header{background:#fff;border-bottom:1px solid var(--line)}
-  .nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding-block:.95rem}
-  .nav strong{font-size:1.08rem}.nav a{color:var(--accent);font-weight:650}
-  .hero{background:radial-gradient(ellipse at 92% 20%,#215680,#102d49 58%);color:#fff}
-  .hero-grid{min-height:34rem;display:grid;grid-template-columns:1.3fr .7fr;gap:3rem;align-items:center;padding-block:3rem}
-  .kicker{margin:0 0 .65rem;color:#a9dcff;font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:.82rem}
-  h1,h2,h3,p{margin-top:0}
-  h1{font-size:clamp(2.65rem,7vw,5rem);letter-spacing:-.055em;line-height:1.01;margin-bottom:1.2rem}
-  h2{font-size:clamp(1.9rem,4vw,2.8rem);letter-spacing:-.035em;line-height:1.1;margin-bottom:.6rem}
-  .hero p:not(.kicker){max-width:37rem;color:#dbeeff;font-size:1.14rem;margin-bottom:1.5rem}
-  .button{display:inline-block;padding:.72rem 1.1rem;border-radius:.6rem;background:#b7e4ff;color:#102d49;font-weight:750;text-decoration:none}
-  .button:hover{background:#e2f4ff}
-  .hero-shot{display:block;width:min(100%,13.4rem);justify-self:center;border:5px solid #fff;border-radius:1.2rem;overflow:hidden;box-shadow:0 1rem 3rem #061c36}
-  img{display:block;width:100%;height:auto}
-  .screens{padding-block:3.25rem}.intro{color:var(--muted);margin-bottom:1.5rem}
-  .gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1rem}
-  figure{min-width:0;margin:0;background:#fff;border:1px solid var(--line);border-radius:1rem;overflow:hidden}
-  .screenshot{display:block;background:#e3ecf4}
-  .screenshot:hover{filter:brightness(.95)}
-  .screenshot:focus-visible{outline-offset:-4px}
-  figcaption{padding:.9rem}h3{margin-bottom:.28rem;font-size:1rem;line-height:1.3}
-  figcaption p{margin-bottom:0;font-size:.92rem;color:var(--muted)}
-  footer{border-top:1px solid var(--line);padding-block:1.4rem;background:#fff;color:var(--muted)}
-  @media(max-width:62rem){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media(max-width:42rem){.hero-grid{grid-template-columns:1fr;gap:1.75rem;min-height:0;padding-block:2.25rem}.hero-shot{justify-self:start;width:10rem}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:23rem){.gallery{grid-template-columns:1fr}}
-</style>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GlassOps Surveyor | Mobile glazing surveys</title>
+    <meta name="description" content="See how GlassOps Surveyor helps glazing teams manage appointments, record site evidence and complete survey reports from their phones.">
+    <link rel="stylesheet" href="home.css?v=20261205-2" />
+    <script src="theme.js?v=20261205"></script>
+    <style>
+        :root {
+            color-scheme: light;
+            --ink: #102d49;
+            --muted: #455d72;
+            --paper: #f3f8fc;
+            --line: #d4e3ef;
+            --accent: #165b96
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            font: 1rem/1.6 system-ui,sans-serif;
+            color: var(--ink);
+            background: var(--paper)
+        }
+
+        a {
+            color: inherit
+        }
+
+            a:focus-visible {
+                outline: 3px solid #d17716;
+                outline-offset: 5px
+            }
+
+        .wrap {
+            width: min(72rem,calc(100% - 2.5rem));
+            margin-inline: auto
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.65);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            padding-block: .95rem
+        }
+
+            .nav strong {
+                font-size: 1.08rem
+            }
+
+            .nav a {
+                color: var(--accent);
+                font-weight: 650
+            }
+
+        .hero {
+            background: radial-gradient( ellipse at 92% 20%, rgba(33, 86, 128, 0.65), rgba(16, 45, 73, 0.65) 58% );
+            color: #fff;
+        }
+
+        .hero-grid {
+            min-height: 34rem;
+            display: grid;
+            grid-template-columns: 1.3fr .7fr;
+            gap: 3rem;
+            align-items: center;
+            padding-block: 3rem
+        }
+
+        .kicker {
+            margin: 0 0 .65rem;
+            color: #a9dcff;
+            font-weight: 700;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            font-size: .82rem
+        }
+
+        h1, h2, h3, p {
+            margin-top: 0
+        }
+
+        h1 {
+            font-size: clamp(2.65rem,7vw,5rem);
+            letter-spacing: -.055em;
+            line-height: 1.01;
+            margin-bottom: 1.2rem
+        }
+
+        h2 {
+            font-size: clamp(1.9rem,4vw,2.8rem);
+            letter-spacing: -.035em;
+            line-height: 1.1;
+            margin-bottom: .6rem
+        }
+
+        .hero p:not(.kicker) {
+            max-width: 37rem;
+            color: #dbeeff;
+            font-size: 1.14rem;
+            margin-bottom: 1.5rem
+        }
+
+        .button {
+            display: inline-block;
+            padding: .72rem 1.1rem;
+            border-radius: .6rem;
+            background: #b7e4ff;
+            color: #102d49;
+            font-weight: 750;
+            text-decoration: none
+        }
+
+            .button:hover {
+                background: #e2f4ff
+            }
+
+        .hero-shot {
+            display: block;
+            width: min(100%,13.4rem);
+            justify-self: center;
+            border: 5px solid #fff;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 1rem 3rem #061c36
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: auto
+        }
+
+        .screens {
+            padding-block: 3.25rem
+        }
+
+        .intro {
+            color: var(--muted);
+            margin-bottom: 1.5rem
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(5,minmax(0,1fr));
+            gap: 1rem
+        }
+
+        figure {
+            min-width: 0;
+            margin: 0;
+            background: rgba(16, 45, 73, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 1rem;
+            overflow: hidden;
+            backdrop-filter: blur(8px);
+        }
+
+        .screenshot {
+            display: block;
+            background: #e3ecf4
+        }
+
+            .screenshot:hover {
+                filter: brightness(.95)
+            }
+
+            .screenshot:focus-visible {
+                outline-offset: -4px
+            }
+
+        figcaption {
+            padding: .9rem
+        }
+
+        h3 {
+            margin-bottom: .28rem;
+            font-size: 1rem;
+            line-height: 1.3
+        }
+
+        figcaption p {
+            margin-bottom: 0;
+            font-size: .92rem;
+            color: var(--muted)
+        }
+
+        footer {
+            border-top: 1px solid var(--line);
+            padding-block: 1.4rem;
+            background: #fff;
+            color: var(--muted)
+        }
+
+        @media(max-width:62rem) {
+            .gallery {
+                grid-template-columns: repeat(3,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:42rem) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 1.75rem;
+                min-height: 0;
+                padding-block: 2.25rem
+            }
+
+            .hero-shot {
+                justify-self: start;
+                width: 10rem
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2,minmax(0,1fr))
+            }
+        }
+
+        @media(max-width:23rem) {
+            .gallery {
+                grid-template-columns: 1fr
+            }
+        }
+    </style>
 </head>
 <body>
 <header><div class="wrap nav"><strong>GlassOps Survey App</strong><a href="index.html">Portfolio</a></div></header>
@@ -49,11 +245,15 @@
         <p class="kicker">Mobile app for glazing teams</p>
         <h1 id="title">GlassOps Survey App</h1>
         <p>Manage your appointments, record measurements and damage, and bring photos, sketches and reports together on site.</p>
-        <div class="play-store-subtle surveyor-play-store">
+        
+        <div class="project-links">
             <a href="https://play.google.com/store/apps/details?id=com.authorityx.glassops2"
                target="_blank" rel="noopener" aria-label="Get GlassOps Survey App on Google Play">
                 <img asp-append-version="true" src="Images/GetItOnGooglePlay.png" style="width:120px" alt="Get it on Google Play" />
             </a>
+
+            <a class="text-link" href="https://glassops.co.uk/">Visit Glass Ops <span aria-hidden="true">↗</span></a>
+
         </div>
       </div>
       <a class="hero-shot" href="Images/glassops-surveyor/survey.jpg" aria-label="View the survey overview at full size">
