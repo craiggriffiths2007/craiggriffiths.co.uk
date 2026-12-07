@@ -118,7 +118,7 @@ section[id], #projects { scroll-margin-top: 20px; }
     isolation: isolate;
     display: flex;
     align-items: center;
-    padding: 64px 0 32px;
+    padding: 140px 0 80px;
     background: var(--hero);
 }
 .go-hero::before {
@@ -132,8 +132,6 @@ section[id], #projects { scroll-margin-top: 20px; }
     mask-image: linear-gradient(90deg, transparent 22%, #000 82%);
 }
 [data-home-theme="christmas"] .go-hero {
-    min-height: calc(50svh + 230px);
-    padding: 76px 0 42px;
     background: transparent;
 }
 [data-home-theme="christmas"] .go-hero::before { display: none; }
