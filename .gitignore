@@ -1,6 +1,8 @@
-﻿################################################################################
-# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
-################################################################################
-
-/.vs/portfolio.slnx/FileContentIndex
+﻿# Visual Studio
 .vs/
+*.user
+*.suo
+*.slnx.sqlite
+
+# Visual Studio Code
+.vscode/
