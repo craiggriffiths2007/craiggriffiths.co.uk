@@ -1,0 +1,10 @@
+.tour { max-width: 1100px; padding-block: clamp(32px,5vw,72px); }
+.tour h1 { font: 700 clamp(48px,7vw,84px)/1.1 var(--scheme-heading); margin: 8px 0; }
+.tour p { color: var(--muted); margin: 0 0 18px; max-width: 58ch; }
+.tour small { color: var(--accent); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.screens { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,285px),1fr)); gap: 24px; margin-block: 36px; }
+figure { margin: 0; background: var(--alternate); border: 1px solid var(--line); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; }
+figure h2 { font: 650 23px/1.25 var(--scheme-heading); margin: 6px 0 10px; }
+figure a { margin: auto auto 0; width: min(100%,260px); cursor: zoom-in; }
+figure img { display: block; width: 100%; height: auto; border: 5px solid #12222b; border-radius: 18px; }
+footer.go-wrap { padding-bottom: 32px; }
